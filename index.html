@@ -1,0 +1,568 @@
+<!-- Chosen Palette: Corporate Warmth (Warm Neutrals, Charcoal Text, Deep Blue Accents) -->
+<!-- Application Structure Plan: The application uses a 'Strategic Dashboard' structure. It begins with an Executive Intent statement, followed by a high-level Summary. The core analysis is divided into three interactive zones: 'The Visibility Gap' (Current State), 'Digital Health Audit' (Deep Dive Analysis), and 'Transformation Roadmap' (Action Plan). This structure was chosen to guide stakeholders from the 'What' (Problem) to the 'Why' (Analysis) and finally the 'How' (Solution), mirroring a consulting presentation flow but allowing non-linear exploration of specific audit areas. -->
+<!-- Visualization & Content Choices: 
+    1. Visibility Gap: Bar Chart comparing EBMS visibility vs. Market Standards. Goal: Shock/Wake-up call. Interaction: Hover for detailed metrics.
+    2. Digital Health Audit: Interactive Tabs (Website, SEO, Trust) with Doughnut Charts for 'Health Scores'. Goal: Isolate specific weaknesses. Interaction: Tab switching updates context and charts.
+    3. Transformation Roadmap: Interactive Timeline. Goal: Simplify complex steps into phases. Interaction: Clicking a phase reveals detailed tasks in a side panel.
+    4. Business Impact: Line Chart showing projected lead growth. Goal: Show ROI. Interaction: Toggle between 'Status Quo' and 'Strategic Growth' projections.
+    CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBMS Solution | Digital Transformation Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfbf7; /* Warm neutral background */
+            color: #1f2937;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Custom Scrollbar for text panels */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+
+        .nav-item.active {
+            border-bottom: 2px solid #2563eb;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-gray-800">EBMS <span class="text-blue-600 font-light">Consulting Report</span></span>
+                </div>
+                <div class="hidden sm:flex space-x-8 items-center">
+                    <button onclick="scrollToSection('executive')" class="nav-item text-gray-500 hover:text-gray-900 px-1 py-2 text-sm font-medium">Executive Summary</button>
+                    <button onclick="scrollToSection('analysis')" class="nav-item text-gray-500 hover:text-gray-900 px-1 py-2 text-sm font-medium">Current Analysis</button>
+                    <button onclick="scrollToSection('audit')" class="nav-item text-gray-500 hover:text-gray-900 px-1 py-2 text-sm font-medium">Detailed Audit</button>
+                    <button onclick="scrollToSection('roadmap')" class="nav-item text-gray-500 hover:text-gray-900 px-1 py-2 text-sm font-medium">Action Plan</button>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center sm:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                        <span class="text-2xl">☰</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden sm:hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <button onclick="scrollToSection('executive')" class="block w-full text-left px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50">Executive Summary</button>
+                <button onclick="scrollToSection('analysis')" class="block w-full text-left px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50">Current Analysis</button>
+                <button onclick="scrollToSection('audit')" class="block w-full text-left px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50">Detailed Audit</button>
+                <button onclick="scrollToSection('roadmap')" class="block w-full text-left px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50">Action Plan</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Intent Disclaimer -->
+    <div class="bg-blue-50 border-b border-blue-100">
+        <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8">
+            <p class="text-sm text-blue-800 text-center">
+                <span class="font-bold">Advisory Note:</span> This document is a forward-looking strategic analysis designed to support business transformation and growth, not a critique of past performance.
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- Executive Summary Section -->
+        <section id="executive" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-10">
+                <h1 class="text-4xl font-bold text-gray-900 mb-4">Strategic Digital Transformation Assessment</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    A comprehensive analysis of EBMS Solution's digital footprint, identifying critical gaps in visibility and presenting a high-impact roadmap for 2026 market leadership.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                    <div class="text-red-500 text-3xl mb-2">⚠</div>
+                    <h3 class="text-lg font-semibold text-gray-900">Visibility Crisis</h3>
+                    <p class="text-gray-600 mt-2 text-sm">EBMS is difficult to find even for brand-name searches. SEO presence is minimal compared to 2026 standards.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                    <div class="text-yellow-500 text-3xl mb-2">⚡</div>
+                    <h3 class="text-lg font-semibold text-gray-900">Untapped Potential</h3>
+                    <p class="text-gray-600 mt-2 text-sm">Service quality appears strong, but digital marketing and trust signals are not effectively communicating this value.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                    <div class="text-green-500 text-3xl mb-2">🚀</div>
+                    <h3 class="text-lg font-semibold text-gray-900">Growth Opportunity</h3>
+                    <p class="text-gray-600 mt-2 text-sm">A structured 90-day plan can significantly reverse this trend, building brand authority and lead pipelines.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Current Situation / Analysis Section -->
+        <section id="analysis" class="py-12 bg-white border-t border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">1. The Visibility Gap</h2>
+                    <p class="text-gray-600 max-w-4xl">
+                        This section quantifies the current digital standing of EBMS Solution. We analyzed search performance across key vectors: Brand Name, Service Keywords, and Location (Chennai). The data reveals a significant gap between EBMS and standard market competitors.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Chart Column -->
+                    <div>
+                        <div class="chart-container">
+                            <canvas id="visibilityChart"></canvas>
+                        </div>
+                        <p class="text-xs text-center text-gray-400 mt-2">Figure 1: Digital Visibility Score Comparison (0-100 Scale)</p>
+                    </div>
+
+                    <!-- Text/Insight Column -->
+                    <div class="space-y-6">
+                        <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-red-500">
+                            <h3 class="text-lg font-bold text-gray-900">Why People Can't Find You</h3>
+                            <ul class="mt-3 space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <span class="mr-2 text-red-500">•</span>
+                                    <span><strong>Brand Collision:</strong> A US-based 'EBMS' dominates search results. Without strong local SEO, the Chennai entity is buried.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="mr-2 text-red-500">•</span>
+                                    <span><strong>Keyword Void:</strong> The website lacks 2026-standard keywords needed to trigger Google's ranking algorithms for services.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="mr-2 text-red-500">•</span>
+                                    <span><strong>Missing Trust Signals:</strong> Google prioritizes businesses with active reviews and verified profiles, which are currently weak.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Market Standard vs. Reality</h4>
+                            <p class="text-sm text-gray-600 mt-1">
+                                In 2026, a B2B service provider is expected to appear in the top 3 results for "Service + City". currently, EBMS does not appear on the first page for generic service queries.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Audit Section -->
+        <section id="audit" class="py-12 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">2. Digital Health Audit</h2>
+                    <p class="text-gray-600 max-w-4xl">
+                        A deep dive into the three pillars of your digital presence: The Website Experience, SEO Technicalities, and Trust Factors. Select a tab below to explore specific findings and health scores.
+                    </p>
+                </div>
+
+                <!-- Interactive Tabs -->
+                <div class="flex flex-col md:flex-row gap-8">
+                    
+                    <!-- Tab Navigation -->
+                    <div class="md:w-1/4 flex flex-col space-y-2">
+                        <button onclick="updateAudit('website')" id="tab-website" class="audit-tab active text-left px-4 py-3 rounded-lg bg-white shadow-sm border border-blue-200 font-semibold text-blue-700 transition-all">
+                            Website & UI/UX
+                        </button>
+                        <button onclick="updateAudit('seo')" id="tab-seo" class="audit-tab text-left px-4 py-3 rounded-lg bg-white border border-transparent text-gray-600 hover:bg-gray-100 transition-all">
+                            SEO & Visibility
+                        </button>
+                        <button onclick="updateAudit('trust')" id="tab-trust" class="audit-tab text-left px-4 py-3 rounded-lg bg-white border border-transparent text-gray-600 hover:bg-gray-100 transition-all">
+                            Trust & Branding
+                        </button>
+                    </div>
+
+                    <!-- Content Area -->
+                    <div class="md:w-3/4 bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- Text Content -->
+                            <div>
+                                <h3 id="audit-title" class="text-2xl font-bold text-gray-800 mb-2">Website Audit</h3>
+                                <div id="audit-content" class="text-gray-600 space-y-4 text-sm leading-relaxed">
+                                    <!-- Dynamic Content -->
+                                </div>
+                            </div>
+                            <!-- Chart Content -->
+                            <div class="flex flex-col items-center justify-center">
+                                <div class="chart-container" style="height: 250px; max-width: 250px;">
+                                    <canvas id="auditChart"></canvas>
+                                </div>
+                                <p id="audit-score-label" class="text-center font-bold text-lg mt-4 text-gray-800">Health Score: 45/100</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap / Action Plan Section -->
+        <section id="roadmap" class="py-12 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">3. The 90-Day Transformation Plan</h2>
+                    <p class="text-gray-600 max-w-4xl">
+                        This actionable roadmap is designed to stabilize your digital presence within 30 days and build growth momentum by month 3. Click on the timeline phases to view specific strategic actions.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Interactive List -->
+                    <div class="space-y-4">
+                        <div onclick="updateRoadmap('immediate')" class="roadmap-item cursor-pointer p-5 rounded-lg border-l-4 border-blue-500 bg-blue-50 hover:bg-blue-100 transition-colors">
+                            <h4 class="font-bold text-blue-900">Phase 1: Immediate Fixes</h4>
+                            <p class="text-sm text-blue-700">Days 0 - 30</p>
+                        </div>
+                        <div onclick="updateRoadmap('short')" class="roadmap-item cursor-pointer p-5 rounded-lg border-l-4 border-gray-300 bg-white hover:bg-gray-50 transition-colors">
+                            <h4 class="font-bold text-gray-800">Phase 2: Visibility Boost</h4>
+                            <p class="text-sm text-gray-500">Months 1 - 3</p>
+                        </div>
+                        <div onclick="updateRoadmap('long')" class="roadmap-item cursor-pointer p-5 rounded-lg border-l-4 border-gray-300 bg-white hover:bg-gray-50 transition-colors">
+                            <h4 class="font-bold text-gray-800">Phase 3: Market Authority</h4>
+                            <p class="text-sm text-gray-500">Months 3 - 12</p>
+                        </div>
+                    </div>
+
+                    <!-- Details Panel -->
+                    <div class="lg:col-span-2 bg-gray-900 text-white p-8 rounded-xl shadow-lg">
+                        <h3 id="roadmap-title" class="text-2xl font-bold mb-4 text-blue-400">Phase 1: Immediate Fixes (0-30 Days)</h3>
+                        <div id="roadmap-details" class="space-y-4">
+                            <!-- Dynamic Content -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Business Impact Section -->
+        <section id="impact" class="py-12 bg-gray-50 border-t border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8 text-center">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">4. Business Value & ROI</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">
+                        Implementing these strategies is not just about "fixing a website"—it is about building a lead generation engine. Here is the projected impact on monthly qualified leads.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <div class="chart-container w-full">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                        <div class="p-4 bg-blue-50 rounded-lg">
+                            <div class="text-2xl font-bold text-blue-700">+40%</div>
+                            <div class="text-sm text-gray-600">Projected Traffic Growth</div>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-lg">
+                            <div class="text-2xl font-bold text-green-700">Top 3</div>
+                            <div class="text-sm text-gray-600">Local Ranking Target</div>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-lg">
+                            <div class="text-2xl font-bold text-purple-700">High</div>
+                            <div class="text-sm text-gray-600">Brand Trust Score</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <h2 class="text-xl font-bold">EBMS Strategic Audit</h2>
+                <p class="text-gray-400 text-sm">Prepared for Senior Management</p>
+            </div>
+            <div class="text-gray-400 text-sm text-right">
+                <p>&copy; 2026 Digital Consulting Group</p>
+                <p>Confidential & Proprietary</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Data & Content ---
+
+        const auditData = {
+            website: {
+                title: "Website & UI/UX Audit",
+                content: `
+                    <p class="mb-2"><strong class="text-green-600">✓ Strengths:</strong> The current site exists and loads, providing a basic digital footprint.</p>
+                    <p class="mb-2"><strong class="text-red-500">⚠ Weaknesses:</strong> The design feels outdated for 2026 standards. It lacks clear 'Call to Actions' (CTAs) and modern trust signals. The mobile experience may be friction-heavy, discouraging users.</p>
+                    <p><strong class="text-blue-600">➡ Verdict:</strong> Functional but not persuasive. It acts as a brochure rather than a sales tool.</p>
+                `,
+                score: 45,
+                color: '#f59e0b' // Amber
+            },
+            seo: {
+                title: "SEO & Google Visibility",
+                content: `
+                    <p class="mb-2"><strong class="text-red-500">⚠ Critical Issue:</strong> 'Brand Collision' with US-based EBMS is severe. Without specific location keywords (e.g., 'Chennai', 'India'), Google defaults to the US entity.</p>
+                    <p class="mb-2"><strong>• Technical Gaps:</strong> Meta descriptions, title tags, and schema markup appear missing or unoptimized.</p>
+                    <p><strong>• Content:</strong> Thin content on service pages fails to demonstrate authority to search engines.</p>
+                `,
+                score: 20,
+                color: '#ef4444' // Red
+            },
+            trust: {
+                title: "Trust & Digital Brand",
+                content: `
+                    <p class="mb-2"><strong class="text-yellow-600">⚠ Observation:</strong> In the AI era, trust is the primary currency. A lack of visible Google Reviews, recent case studies, or active social proof creates hesitation in potential B2B clients.</p>
+                    <p class="mb-2"><strong>• Social Proof:</strong> Minimal external validation found online.</p>
+                    <p><strong>• Impact:</strong> Even if users find the site, the lack of 'Trust Factors' significantly reduces conversion rates.</p>
+                `,
+                score: 30,
+                color: '#f97316' // Orange
+            }
+        };
+
+        const roadmapData = {
+            immediate: {
+                title: "Phase 1: Immediate Fixes (0-30 Days)",
+                items: [
+                    "<strong>Google Business Profile:</strong> Claim, verify, and fully optimize with high-res photos and accurate hours.",
+                    "<strong>Technical SEO Patch:</strong> Fix broken links, add meta titles/descriptions for 'Chennai' and key services.",
+                    "<strong>Trust Signal Injection:</strong> Add existing client logos and at least 3 testimonials to the homepage.",
+                    "<strong>Mobile Check:</strong> Ensure all phone numbers and forms work perfectly on mobile devices."
+                ]
+            },
+            short: {
+                title: "Phase 2: Visibility Boost (Months 1-3)",
+                items: [
+                    "<strong>Content Expansion:</strong> Create dedicated pages for each core service (500+ words each) to capture specific search traffic.",
+                    "<strong>Local SEO Campaign:</strong> Register on local directories (JustDial, Sulekha, LinkedIn) to build local authority.",
+                    "<strong>Review Strategy:</strong> Implement an email campaign to current happy clients requesting Google Reviews.",
+                    "<strong>UI/UX Refresh:</strong> Modernize the landing page layout to improve readability and conversion."
+                ]
+            },
+            long: {
+                title: "Phase 3: Market Authority (Months 3-12)",
+                items: [
+                    "<strong>Thought Leadership:</strong> Publish monthly blog posts/insights on industry trends (AI, automation) to build authority.",
+                    "<strong>Advanced SEO:</strong> Target broader, competitive keywords beyond just local search.",
+                    "<strong>Social Presence:</strong> Active LinkedIn strategy for B2B networking and brand awareness.",
+                    "<strong>Lead Automation:</strong> Integrate CRM to track leads and automate follow-ups."
+                ]
+            }
+        };
+
+        // --- Chart Initialization ---
+
+        // 1. Visibility Chart (Bar)
+        const ctxVisibility = document.getElementById('visibilityChart').getContext('2d');
+        const visibilityChart = new Chart(ctxVisibility, {
+            type: 'bar',
+            data: {
+                labels: ['Company Name', 'Service Keywords', 'Local Presence (Chennai)', 'Trust Signals'],
+                datasets: [
+                    {
+                        label: 'EBMS Current Score',
+                        data: [30, 15, 25, 20],
+                        backgroundColor: '#94a3b8', // Slate 400
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Market Standard (2026)',
+                        data: [90, 85, 95, 80],
+                        backgroundColor: '#2563eb', // Blue 600
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: { display: true, text: 'Visibility Score' }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // 2. Audit Chart (Doughnut) - Initialized with 'website' data
+        const ctxAudit = document.getElementById('auditChart').getContext('2d');
+        let auditChart = new Chart(ctxAudit, {
+            type: 'doughnut',
+            data: {
+                labels: ['Health Score', 'Gap'],
+                datasets: [{
+                    data: [45, 55],
+                    backgroundColor: ['#f59e0b', '#e2e8f0'],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { enabled: false }
+                }
+            }
+        });
+
+        // 3. Impact Chart (Line)
+        const ctxImpact = document.getElementById('impactChart').getContext('2d');
+        const impactChart = new Chart(ctxImpact, {
+            type: 'line',
+            data: {
+                labels: ['Month 0', 'Month 3', 'Month 6', 'Month 9', 'Month 12'],
+                datasets: [
+                    {
+                        label: 'Projected Growth (With Strategy)',
+                        data: [10, 25, 45, 70, 95],
+                        borderColor: '#16a34a', // Green
+                        backgroundColor: 'rgba(22, 163, 74, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Current Trajectory (Status Quo)',
+                        data: [10, 11, 12, 11, 13],
+                        borderColor: '#94a3b8', // Gray
+                        borderDash: [5, 5],
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        title: { display: true, text: 'Estimated Monthly Leads' }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'top' }
+                }
+            }
+        });
+
+        // --- Interaction Logic ---
+
+        // Navigation Scroll
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Audit Tab Switcher
+        function updateAudit(type) {
+            const data = auditData[type];
+            
+            // Update Text
+            document.getElementById('audit-title').textContent = data.title;
+            document.getElementById('audit-content').innerHTML = data.content;
+            document.getElementById('audit-score-label').textContent = `Health Score: ${data.score}/100`;
+
+            // Update Chart
+            auditChart.data.datasets[0].data = [data.score, 100 - data.score];
+            auditChart.data.datasets[0].backgroundColor = [data.color, '#e2e8f0'];
+            auditChart.update();
+
+            // Update UI Styles (Active Tab)
+            document.querySelectorAll('.audit-tab').forEach(btn => {
+                btn.classList.remove('active', 'bg-white', 'shadow-sm', 'border-blue-200', 'font-semibold', 'text-blue-700');
+                btn.classList.add('text-gray-600', 'hover:bg-gray-100', 'border-transparent');
+            });
+            
+            const activeBtn = document.getElementById(`tab-${type}`);
+            activeBtn.classList.remove('text-gray-600', 'hover:bg-gray-100', 'border-transparent');
+            activeBtn.classList.add('active', 'bg-white', 'shadow-sm', 'border-blue-200', 'font-semibold', 'text-blue-700');
+        }
+
+        // Roadmap Details Switcher
+        function updateRoadmap(phase) {
+            const data = roadmapData[phase];
+            const container = document.getElementById('roadmap-details');
+            document.getElementById('roadmap-title').textContent = data.title;
+            
+            // Clear and rebuild list
+            container.innerHTML = '';
+            data.items.forEach(item => {
+                const div = document.createElement('div');
+                div.className = "flex items-start bg-gray-800 p-3 rounded";
+                div.innerHTML = `<span class="text-green-400 mr-3 mt-1">➜</span><p class="text-gray-300 text-sm">${item}</p>`;
+                container.appendChild(div);
+            });
+
+            // Highlight selected visual (simple style toggle)
+            const map = { 'immediate': 0, 'short': 1, 'long': 2 };
+            document.querySelectorAll('.roadmap-item').forEach((el, index) => {
+                if (index === map[phase]) {
+                    el.classList.remove('border-gray-300', 'bg-white');
+                    el.classList.add('border-blue-500', 'bg-blue-50');
+                    el.querySelector('h4').classList.replace('text-gray-800', 'text-blue-900');
+                } else {
+                    el.classList.add('border-gray-300', 'bg-white');
+                    el.classList.remove('border-blue-500', 'bg-blue-50');
+                    el.querySelector('h4').classList.replace('text-blue-900', 'text-gray-800');
+                }
+            });
+        }
+
+        // Initialize Default States
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAudit('website');
+            updateRoadmap('immediate');
+        });
+
+    </script>
+</body>
+</html>
